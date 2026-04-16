@@ -185,12 +185,17 @@ footer {
 
 <script>
 let cart = [];
+let isLoggedIn = false;
 
 function scrollToProducts() {
     document.getElementById("products").scrollIntoView();
 }
 
 function addToCart(item) {
+    if(!isLoggedIn){
+        alert("Please login first!");
+        return;
+    }
     cart.push(item);
     displayCart();
 }
@@ -210,12 +215,29 @@ function login() {
     let pass = document.getElementById("pass").value;
 
     if(user === "admin" && pass === "1234") {
-        alert("Login Successful");
+        isLoggedIn = true;
+
+        alert("Login Successful!");
+
+        // Hide login section
+        document.querySelector(".login").style.display = "none";
+
+        // Show member area
+        document.getElementById("memberArea").style.display = "block";
+
+        // Update navbar
+        document.querySelector("nav div").innerHTML = 
+        `<span>Welcome, ${user}</span> 
+         <button onclick="logout()">Logout</button>`;
     } else {
         alert("Invalid Credentials");
     }
 }
-</script>
 
+function logout(){
+    isLoggedIn = false;
+    location.reload();
+}
+</script>
 </body>
 </html>
